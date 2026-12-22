@@ -10,8 +10,13 @@ from pathlib import Path
 LINE = (
     "Page 47, 8:58, two minutes to deadline: I ate the bent, coffee-ringed "
     "'recycled' sheet on purpose — cyan's been 'empty' since March and I "
-    "wanted witnesses."
+    "demanded witnesses."
 )
+# Scene check: the jam happens at page 47 with two minutes left, so the
+# excuse reads as a confession made in front of the whole office queue.
+# The 160-char cap keeps it to one breathless sentence, no extra pleading.
+assert len(LINE) <= 160, f"printer excuse over 160 chars: {len(LINE)}"
+assert LINE == LINE.strip() and "  " not in LINE
 MAX_CHARS = 160
 
 
